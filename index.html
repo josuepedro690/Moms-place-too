@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mom's Place Too — Grantsville, WV</title>
+<meta name="description" content="Mom's Place Too in Grantsville, WV. Fried green tomato sandwiches, homemade pies, daily specials. Open Mon-Sat 7AM. Call (304) 354-7900.">
+<link href="https://fonts.googleapis.com/css2?family=Calistoga&family=Nunito:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFF8F0;--dark:#1A0C00;--teal:#1A7070;--teal-l:#2A9898;
+    --teal-p:#E0F5F5;--peach:#E86030;--peach-l:#F08050;
+    --cream:#F5EDD8;--cream2:#EAE0C0;--text:#261408;--muted:#8A7058;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+  body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+  nav{position:fixed;top:0;width:100%;z-index:200;padding:1rem 4rem;display:flex;justify-content:space-between;align-items:center;background:rgba(255,248,240,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(26,112,112,.15)}
+  .logo{font-family:'Calistoga',cursive;font-size:1.6rem;color:var(--teal)}
+  .logo span{color:var(--peach)}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{text-decoration:none;color:var(--muted);font-size:.83rem;font-weight:600;transition:color .2s}
+  .nav-links a:hover{color:var(--teal)}
+  .nav-cta{background:var(--teal);color:white;padding:.65rem 1.5rem;border-radius:50px;text-decoration:none;font-size:.83rem;font-weight:700;transition:all .2s}
+  .nav-cta:hover{background:var(--dark);transform:translateY(-1px)}
+
+  .hero{min-height:100vh;padding-top:72px;display:flex;align-items:center;position:relative;overflow:hidden;background:var(--teal)}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,rgba(232,96,48,.25),transparent 55%),radial-gradient(ellipse at 10% 80%,rgba(0,0,0,.2),transparent 50%)}
+  .hero-dots{position:absolute;inset:0;opacity:.04;background-image:radial-gradient(white 1px,transparent 1px);background-size:25px 25px}
+  .hero-c{position:relative;padding:7rem 5rem;max-width:650px}
+  .h-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:.4rem 1rem;font-size:.73rem;color:rgba(255,255,255,.9);font-weight:700;letter-spacing:.5px;margin-bottom:2rem;animation:fadeUp .7s ease both}
+  .hero h1{font-family:'Calistoga',cursive;font-size:clamp(3rem,6vw,5.5rem);color:white;line-height:1.05;margin-bottom:1rem;animation:fadeUp .7s ease both .1s}
+  .hero h1 span{color:#FFD890}
+  .hero-sub{font-size:1.1rem;color:rgba(255,255,255,.7);font-style:italic;margin-bottom:1.5rem;animation:fadeUp .7s ease both .2s}
+  .hero p{font-size:.95rem;color:rgba(255,255,255,.6);line-height:1.85;max-width:440px;margin-bottom:2.5rem;animation:fadeUp .7s ease both .3s}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .7s ease both .4s}
+  .btn-peach{background:var(--peach);color:white;padding:.9rem 2rem;border-radius:50px;text-decoration:none;font-weight:700;font-size:.9rem;transition:all .25s;box-shadow:0 6px 18px rgba(232,96,48,.3)}
+  .btn-peach:hover{background:var(--peach-l);transform:translateY(-2px)}
+  .btn-ghost{border:2px solid rgba(255,255,255,.3);color:white;padding:.9rem 2rem;border-radius:50px;text-decoration:none;font-weight:500;font-size:.9rem;transition:all .25s}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+  .hero-cards{position:absolute;right:4rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:1rem;width:300px}
+  .hcard{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:1.2rem 1.5rem;backdrop-filter:blur(8px)}
+  .hc-lbl{font-size:.65rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
+  .hc-val{color:white;font-size:.92rem;font-weight:700;margin-top:.2rem}
+  .hc-val.big{font-family:'Calistoga',cursive;font-size:2rem;color:#FFD890}
+
+  .strip{background:var(--peach);padding:1rem 5rem;display:flex;justify-content:space-around;flex-wrap:wrap;gap:1rem}
+  .si{color:white;font-size:.82rem;font-weight:700;display:flex;align-items:center;gap:.5rem}
+
+  .about{padding:7rem 5rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;background:var(--bg)}
+  .st{font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:.8rem;display:block}
+  .sh{font-family:'Calistoga',cursive;font-size:clamp(1.8rem,3vw,2.8rem);color:var(--dark);line-height:1.15;margin-bottom:1.2rem}
+  .sh span{color:var(--peach)}
+  .about p{color:var(--muted);line-height:1.9;font-size:.95rem;margin-bottom:1rem}
+  .feats{display:flex;flex-direction:column;gap:.8rem;margin-top:1rem}
+  .feat{display:flex;align-items:center;gap:.9rem;padding:.9rem 1.2rem;background:var(--teal-p);border-radius:10px;border-left:3px solid var(--teal)}
+  .feat-i{font-size:1.2rem;flex-shrink:0}
+  .feat-t{font-size:.88rem;color:var(--text);font-weight:600}
+  .spec-card{background:var(--dark);border-radius:20px;padding:2.5rem}
+  .sc-tag{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:#FFD890;margin-bottom:1.5rem;display:block}
+  .sc-items{display:flex;flex-direction:column;gap:.8rem}
+  .sc-item{display:flex;align-items:center;gap:.8rem;padding:.8rem;background:rgba(255,255,255,.05);border-radius:8px}
+  .sc-icon{font-size:1.2rem}
+  .sc-text{color:rgba(255,255,255,.8);font-size:.88rem}
+
+  .menu-s{padding:7rem 5rem;background:var(--cream)}
+  .mg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.5rem}
+  .mc{background:white;border-radius:14px;padding:1.5rem;border:1.5px solid var(--cream2);transition:all .25s}
+  .mc:hover{border-color:var(--teal-l);transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.07)}
+  .mc-e{font-size:2rem;margin-bottom:.8rem}
+  .mc-n{font-family:'Calistoga',cursive;font-size:1rem;color:var(--dark);margin-bottom:.3rem}
+  .mc-d{color:var(--muted);font-size:.82rem;line-height:1.6}
+
+  .revs{padding:7rem 5rem;background:var(--teal)}
+  .revs .sh{color:white}
+  .revs .st{color:rgba(255,255,255,.6)}
+  .rg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+  .rc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:1.8rem;transition:background .3s}
+  .rc:hover{background:rgba(255,255,255,.14)}
+  .rs{color:#FFD700;margin-bottom:1rem}
+  .rt{color:rgba(255,255,255,.7);font-size:.9rem;line-height:1.8;font-style:italic;margin-bottom:1.5rem}
+  .ra{display:flex;align-items:center;gap:.8rem}
+  .rav{width:38px;height:38px;border-radius:50%;background:var(--peach);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:.9rem;flex-shrink:0}
+  .rn{color:white;font-size:.88rem;font-weight:700}
+  .rsb{color:rgba(255,255,255,.45);font-size:.72rem}
+
+  .contact{padding:7rem 5rem;background:var(--bg);display:grid;grid-template-columns:1fr 1fr;gap:5rem}
+  .contact h2{font-family:'Calistoga',cursive;font-size:clamp(2rem,3vw,2.8rem);color:var(--dark);margin-bottom:1rem}
+  .contact>div>p{color:var(--muted);line-height:1.85;margin-bottom:2rem}
+  .cl{display:flex;flex-direction:column;gap:1rem}
+  .ci{display:flex;align-items:center;gap:1rem;background:var(--cream);border-radius:12px;padding:1.2rem 1.5rem;border:1.5px solid var(--cream2);transition:border-color .2s}
+  .ci:hover{border-color:var(--teal-l)}
+  .ci-i{width:40px;height:40px;border-radius:10px;background:var(--teal);display:flex;align-items:center;justify-content:center;color:white;font-size:1.1rem;flex-shrink:0}
+  .ci-l{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:700}
+  .ci-v{color:var(--dark);font-size:.92rem;font-weight:700;margin-top:.15rem}
+  .hc-card{background:var(--dark);border-radius:16px;padding:2.5rem}
+  .hc-card h3{font-family:'Calistoga',cursive;font-size:1.4rem;color:#FFD890;margin-bottom:1.5rem}
+  .hr{display:flex;justify-content:space-between;padding:.8rem 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:.87rem}
+  .hr:last-of-type{border:none}
+  .hd{color:rgba(255,255,255,.5)}
+  .ht{color:#FFD890;font-weight:700}
+  .hcl{color:rgba(255,255,255,.2)}
+  .cb{display:block;text-align:center;background:var(--teal);color:white;padding:1rem;border-radius:10px;text-decoration:none;font-weight:700;font-size:.9rem;margin-top:1.5rem;transition:all .25s}
+  .cb:hover{background:var(--teal-l);transform:translateY(-2px)}
+
+  footer{background:var(--dark);border-top:1px solid rgba(255,255,255,.06);padding:2.5rem 5rem;display:flex;justify-content:space-between;align-items:center}
+  .fl{font-family:'Calistoga',cursive;font-size:1.3rem;color:white}
+  .fl span{color:#FFD890}
+  .fc{color:rgba(255,255,255,.3);font-size:.78rem}
+  .fls{display:flex;gap:1.5rem}
+  .fls a{color:rgba(255,255,255,.4);text-decoration:none;font-size:.78rem;transition:color .2s}
+  .fls a:hover{color:#FFD890}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  @media(max-width:960px){
+    nav{padding:1rem 1.5rem}.nav-links{display:none}
+    .hero{padding-right:0}.hero-cards{display:none}
+    .hero-c{padding:5rem 1.5rem 3rem}
+    .strip{padding:1.5rem}
+    .about,.contact{grid-template-columns:1fr;padding:4rem 1.5rem;gap:3rem}
+    .menu-s,.revs{padding:4rem 1.5rem}
+    .mg,.rg{grid-template-columns:1fr 1fr}
+    footer{flex-direction:column;gap:1rem;text-align:center;padding:2rem 1.5rem}
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Mom's <span>Place Too</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Visit Us</a></li>
+  </ul>
+  <a href="tel:3043547900" class="nav-cta">📞 (304) 354-7900</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-c">
+    <div class="h-badge">❤️ 4.6 Stars · Grantsville, West Virginia</div>
+    <h1>Mom's<br><span>Place Too</span></h1>
+    <p class="hero-sub">Worth the trip. Every single time.</p>
+    <p>Grantsville's hidden gem. Famous fried green tomato sandwiches, homemade blueberry pie, and the kind of staff who treat every customer like family.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-peach">🍅 See Our Menu</a>
+      <a href="tel:3043547900" class="btn-ghost">📞 (304) 354-7900</a>
+    </div>
+  </div>
+  <div class="hero-cards">
+    <div class="hcard"><div class="hc-lbl">Google Rating</div><div class="hc-val big">4.6 ⭐</div></div>
+    <div class="hcard"><div class="hc-lbl">Address</div><div class="hc-val">340 Main St, Grantsville, WV 26147</div></div>
+    <div class="hcard"><div class="hc-lbl">Phone</div><div class="hc-val">(304) 354-7900</div></div>
+    <div class="hcard"><div class="hc-lbl">Hours</div><div class="hc-val">Mon–Sat: 7AM–6PM</div></div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="si">🍅 Famous Fried Green Tomato Sandwich</div>
+  <div class="si">🥧 Homemade Blueberry Pie</div>
+  <div class="si">⭐ 4.6 Google Stars</div>
+  <div class="si">🏍️ Biker & Group Friendly</div>
+</div>
+
+<section class="about" id="about">
+  <div>
+    <span class="st">Our Story</span>
+    <h2 class="sh">Grantsville's <span>Hidden Gem</span></h2>
+    <p>Tucked away on Main Street in Grantsville, Mom's Place Too is the kind of restaurant you tell all your friends about. The staff are wonderful, the food is made fresh daily, and the owner personally greets every guest.</p>
+    <p>From a group of 23 motorcyclists to solo travellers from New Jersey — everyone gets the same warm welcome and delicious food.</p>
+    <div class="feats">
+      <div class="feat"><span class="feat-i">🍅</span><span class="feat-t">Famous Fried Green Tomato Sandwich</span></div>
+      <div class="feat"><span class="feat-i">🥧</span><span class="feat-t">Homemade blueberry pie — the best around</span></div>
+      <div class="feat"><span class="feat-i">📋</span><span class="feat-t">Daily specials — something new every day</span></div>
+      <div class="feat"><span class="feat-i">👥</span><span class="feat-t">Large groups welcome — we handled 23 bikers!</span></div>
+    </div>
+  </div>
+  <div class="spec-card">
+    <span class="sc-tag">Today's Highlights</span>
+    <div class="sc-items">
+      <div class="sc-item"><span class="sc-icon">🍅</span><span class="sc-text">Fried Green Tomato Sandwich with bacon & cheese</span></div>
+      <div class="sc-item"><span class="sc-icon">🥓</span><span class="sc-text">BLT with homemade potato chips</span></div>
+      <div class="sc-item"><span class="sc-icon">🥧</span><span class="sc-text">Homemade Blueberry Pie — order while it lasts!</span></div>
+      <div class="sc-item"><span class="sc-icon">☕</span><span class="sc-text">Hot coffee and sweet tea — always fresh</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-s" id="menu">
+  <div style="text-align:center">
+    <span class="st">Our Menu</span>
+    <h2 class="sh">Homemade, <span>Every Day</span></h2>
+  </div>
+  <div class="mg">
+    <div class="mc"><div class="mc-e">🍅</div><div class="mc-n">Fried Green Tomato Sandwich</div><div class="mc-d">Signature dish — with bacon, cheese, on toast. Legendary.</div></div>
+    <div class="mc"><div class="mc-e">🥓</div><div class="mc-n">BLT Sandwich</div><div class="mc-d">Classic BLT with homemade potato chips on the side</div></div>
+    <div class="mc"><div class="mc-e">🥧</div><div class="mc-n">Homemade Blueberry Pie</div><div class="mc-d">Made fresh daily — sell out fast, come early!</div></div>
+    <div class="mc"><div class="mc-e">🍔</div><div class="mc-n">Daily Special Burger</div><div class="mc-d">Ask your server for today's special creation</div></div>
+    <div class="mc"><div class="mc-e">🥔</div><div class="mc-n">Homemade Potato Chips</div><div class="mc-d">Crispy, seasoned, made fresh in our kitchen</div></div>
+    <div class="mc"><div class="mc-e">☕</div><div class="mc-n">Sweet Tea & Coffee</div><div class="mc-d">Always fresh, always hot, always perfect</div></div>
+  </div>
+</section>
+
+<section class="revs" id="reviews">
+  <div style="text-align:center">
+    <span class="st">What People Say</span>
+    <h2 class="sh">Loved by Everyone Who Visits</h2>
+  </div>
+  <div class="rg">
+    <div class="rc"><div class="rs">★★★★★</div><p class="rt">"My family is from Grantsville and I was visiting from NJ. We needed lunch and spotted Mom's. The fried green tomato sandwich and blueberry pie were OUTSTANDING. Worth the trip!"</p><div class="ra"><div class="rav">J</div><div><div class="rn">Jennifer K.</div><div class="rsb">Grantsville · Google Review</div></div></div></div>
+    <div class="rc"><div class="rs">★★★★★</div><p class="rt">"Rode in on motorcycles with a group of 23. They did an amazing job keeping up with our group. Fried green tomato sandwich was perfect and the staff were wonderful!"</p><div class="ra"><div class="rav">R</div><div><div class="rn">Rick B.</div><div class="rsb">Grantsville · Google Review</div></div></div></div>
+    <div class="rc"><div class="rs">★★★★★</div><p class="rt">"Awesome little place to eat. Food was great, the sweet tea was awesome. Very comfortable vibe. The staff are very personable and make you feel right at home!"</p><div class="ra"><div class="rav">A</div><div><div class="rn">Amanda T.</div><div class="rsb">Grantsville · Google Review</div></div></div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div>
+    <span class="st">Find Us</span>
+    <h2>Come Visit Mom's Place Too</h2>
+    <p>On Main Street in Grantsville, WV. Open Monday through Saturday from 7AM. Walk in anytime — no reservation needed.</p>
+    <div class="cl">
+      <div class="ci"><div class="ci-i">📍</div><div><div class="ci-l">Address</div><div class="ci-v">340 Main St, Grantsville, WV 26147</div></div></div>
+      <div class="ci"><div class="ci-i">📞</div><div><div class="ci-l">Phone</div><div class="ci-v">(304) 354-7900</div></div></div>
+    </div>
+  </div>
+  <div>
+    <div class="hc-card">
+      <h3>Store Hours</h3>
+      <div class="hr"><span class="hd">Monday – Saturday</span><span class="ht">7:00 AM – 6:00 PM</span></div>
+      <div class="hr"><span class="hd">Sunday</span><span class="hcl">Closed</span></div>
+      <a href="tel:3043547900" class="cb">📞 Call (304) 354-7900</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">Mom's <span>Place Too</span></div>
+  <div class="fc">© 2025 Mom's Place Too · Grantsville, WV · All rights reserved.</div>
+  <div class="fls"><a href="#menu">Menu</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div>
+</footer>
+</body>
+</html>
